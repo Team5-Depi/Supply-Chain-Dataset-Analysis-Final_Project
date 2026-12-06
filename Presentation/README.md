@@ -26,7 +26,7 @@ This directory contains the final graduation project presentation deck, styled i
   19. **DAX Analysis: Cancellations (Q10–Q11):** Market and category cancellation hotspots.
   20. **Predictive Modeling (3 Targets):** 6-stage leakage-free pipeline, `84.9%` Precision (`Late Delivery Risk`), `R² = 0.392` (`Days for Shipping Real`), and `R² = 0.023` (`Benefit per Order`).
   21. **Predictive Modeling (Model Comparison):** Comparison table of the evaluated models across the three targets.
-  22. **Dashboard Overview:** KPI cards, the three dashboard pages, and slicers.
+  22. **Dashboard Overview:** KPI cards, the four dashboard pages, and slicers.
   23. **Insights and Recommendations:** SLA recalibration, cancellation hotspots, top profit drivers, and early-warning alerts.
   24. **Conclusion:** SQL Server + Python cleaning + Power BI/DAX + predictive modeling summary.
   25. **Thank You:** Closing Q&A slide.
