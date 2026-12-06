@@ -179,6 +179,7 @@ supply-chain-dataset-analysis-final_project/
 │   └── README.md
 ├── Website/
 │   ├── README.md
+│   ├── SupplyPulse-snapshot.mhtml
 │   └── Simple Page/
 │       ├── Website.html
 │       └── README.md
@@ -215,3 +216,4 @@ The project was completed collaboratively by **Team 5 (DEPI)**, with responsibil
 
 - **Dataset:** [DataCo Smart Supply Chain for Big Data Analysis — Kaggle](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) (2015–2018).
 - **Documentation:** [`Report/Supply_Chain_Dataset_Analysis_Report.pdf`](Report/Supply_Chain_Dataset_Analysis_Report.pdf).
+- **Presentation:** [`Presentation/Supply_Chain_Dataset_Analysis_Presentation.pptx`](Presentation/Supply_Chain_Dataset_Analysis_Presentation.pptx).
