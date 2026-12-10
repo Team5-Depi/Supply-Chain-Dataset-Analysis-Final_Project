@@ -313,6 +313,385 @@ html[dir="rtl"] .data-table th, html[dir="rtl"] .data-table td { text-align: rig
 </style>
 </head>
 <body>
+<!-- Lamp login entry screen (front-end demo only: nothing is read, stored or sent) -->
+<style>
+#lampGate{position:fixed;inset:0;z-index:99999;background:#021819;transition:opacity .6s ease}
+#lampGate.lg-out{opacity:0;pointer-events:none}
+#lampGate iframe{width:100%;height:100%;border:0;display:block}
+</style>
+<div id="lampGate"><iframe id="lampGateFrame" title="Login" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot; /&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#021819&quot; /&gt;
+&lt;title&gt;اللمبة والزرار الهارب · Lamp &amp;amp; Runaway Button&lt;/title&gt;
+&lt;style&gt;
+  *,*::before,*::after{box-sizing:border-box}
+  :root{--ink:#0b3a3b;--muted:#8a7d62;--gold:#f5b82e;--gold2:#e39a12;--font:&quot;Segoe UI&quot;,system-ui,-apple-system,&quot;Noto Sans Arabic&quot;,&quot;Noto Kufi Arabic&quot;,Tahoma,Arial,sans-serif}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font);background:#021819;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  button{font-family:inherit}
+  .app{position:relative;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#0f6b68 0%,#064c4d 42%,#022a2b 100%)}
+  .app::before{content:&quot;&quot;;position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 0%,#07282a 0%,#031a1b 55%,#010b0c 100%);
+    opacity:1;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+  .app.on::before{opacity:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0;opacity:0;transition:opacity .9s ease}
+  .app.on .blob{opacity:.75}
+  .b1{width:260px;height:260px;background:#f2b92e;left:-70px;top:38%}
+  .b2{width:300px;height:300px;background:#1b8c86;right:-90px;bottom:-60px}
+  .topbar{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#7fa6a1;transition:color .6s}
+  .app.on .brand{color:#ffe08a}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:#3d5f5c;transition:background .5s,box-shadow .5s}
+  .app.on .brand .dot{background:#f4c542;box-shadow:0 0 14px 3px rgba(244,197,66,.8)}
+  .langs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(244,197,66,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .langs button{border:0;background:transparent;color:#9fc0bb;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .25s}
+  .app.on .langs button{color:#ffe9a8}
+  .langs button.on{background:#fffced;color:#0b3a3b!important;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .stage{position:relative;z-index:1;flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
+  .lampzone{position:relative;width:100%;height:calc(clamp(44px,8vh,72px) + clamp(58px,15vw,84px) + clamp(46px,9vh,66px) + 44px);display:flex;justify-content:center}
+  .halo{position:absolute;left:50%;top:96px;width:min(150vw,720px);aspect-ratio:1;transform:translate(-50%,-32%);
+    background:radial-gradient(closest-side,rgba(255,214,110,.85),rgba(244,185,50,.30) 45%,rgba(255,200,90,0) 72%);
+    opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+  .app.on .halo{opacity:1}
+  .cone{position:absolute;left:50%;top:110px;width:min(96vw,540px);height:min(64vh,520px);transform:translateX(-50%);
+    background:linear-gradient(180deg,rgba(255,225,140,.45),rgba(255,225,140,.07) 60%,rgba(255,225,140,0) 80%);
+    clip-path:polygon(50% 0%,100% 100%,0% 100%);filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .9s ease}
+  .app.on .cone{opacity:1}
+  .lamp{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+  .lamp.swinging{animation:swing 1.2s cubic-bezier(.3,.7,.4,1)}
+  @keyframes swing{0%{transform:rotate(0)}18%{transform:rotate(3deg)}38%{transform:rotate(-2.2deg)}58%{transform:rotate(1.2deg)}78%{transform:rotate(-.5deg)}100%{transform:rotate(0)}}
+  .wire{width:3px;height:clamp(44px,8vh,72px);background:linear-gradient(180deg,#456f6b,#7fa6a1);border-radius:2px}
+  .shade{position:relative;width:clamp(122px,34vw,172px);height:clamp(58px,15vw,84px);
+    background:linear-gradient(160deg,#2f5552,#1d3e3c 60%,#142c2b);clip-path:polygon(22% 0%,78% 0%,100% 100%,0% 100%);transition:background .8s}
+  .app.on .shade{background:linear-gradient(160deg,#ffe9a6,#f5b82e 60%,#e39a12)}
+  .bulb{position:absolute;left:50%;bottom:-7px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:#456f6b;transition:background .6s,box-shadow .6s}
+  .app.on .bulb{background:#fffbea;box-shadow:0 0 20px 8px rgba(255,236,160,.95),0 0 70px 30px rgba(255,200,80,.6)}
+  .cord{position:absolute;left:50%;top:calc(clamp(44px,8vh,72px) + clamp(58px,15vw,84px) - 2px);transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;padding:0 14px 10px;cursor:grab;touch-action:none;z-index:3;
+    transition:transform .35s cubic-bezier(.34,1.4,.5,1)}
+  .cord.pulling{transition:none;cursor:grabbing}
+  .cord:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:12px}
+  .cord-line{width:3px;height:clamp(46px,9vh,66px);background:linear-gradient(180deg,#6f9893,#cfe3df);border-radius:2px}
+  .knob{width:18px;height:18px;border-radius:50%;margin-top:-1px;background:radial-gradient(circle at 34% 30%,#fff9e6,#f0b73a 70%,#b9801a);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+  .app.on .knob{box-shadow:0 0 16px 4px rgba(255,205,90,.7)}
+  .hint{position:relative;z-index:3;margin:0;padding:6px 24px 16px;font-size:clamp(15px,4vw,17px);font-weight:600;color:#9fc0bb;text-align:center;transition:color .6s}
+  .app.on .hint{color:#ffe9a8}
+  .panel{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));
+    opacity:0;transform:translateY(18px) scale(.98);pointer-events:none;transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.2,.8,.3,1)}
+  .app.on .panel{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+  .card{background:rgba(255,252,237,.94);border:2px solid #f2b92e;border-radius:26px;padding:24px 22px 20px;
+    backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 24px 50px rgba(0,0,0,.4),0 0 40px rgba(244,185,50,.25)}
+  .card h1{margin:0 0 4px;color:#034344;font-size:clamp(26px,7vw,32px);line-height:1.15;color:var(--ink)}
+  .card .sub{margin:0 0 20px;font-size:15px;color:#4d7371;line-height:1.45}
+  .field{margin-bottom:14px}
+  .field label{display:block;margin-bottom:7px;font-size:15px;font-weight:700;color:#0b3a3b}
+  .field input{width:100%;font-family:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid #cfdcbf;
+    border-radius:15px;padding:15px 16px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+  .field input::placeholder{color:#90a8a4}
+  .field input:focus{border-color:#f2b92e;background:#fff;box-shadow:0 0 0 4px rgba(242,185,46,.30)}
+  .btnwrap{position:relative;min-height:112px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+  .login{width:76%;border:0;border-radius:16px;padding:17px 20px;font-size:18px;font-weight:800;color:#0b3a3b;
+    background:linear-gradient(180deg,#ffd75e,#f2b92e);box-shadow:0 10px 22px rgba(227,154,18,.38),0 1px 0 rgba(255,255,255,.7) inset;cursor:pointer;
+    transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s,filter .2s;will-change:transform}
+  .login:hover{filter:brightness(1.04)}
+  .login:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+  .taunt{min-height:24px;margin:10px 0 0;font-size:16px;font-weight:800;color:#a8620a;text-align:center;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+  .taunt.show{opacity:1;transform:none}
+  .note{margin:6px 0 0;font-size:14px;line-height:1.5;color:#4d7371;text-align:center}
+  .note.said{color:#0f7a4a;font-weight:700}
+  
+  @media (prefers-reduced-motion:reduce){.lamp.swinging{animation:none}.app,.app::before,.panel,.halo,.cone,.cord,.login{transition-duration:.01ms}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot; id=&quot;app&quot;&gt;
+  &lt;span class=&quot;blob b1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;blob b2&quot;&gt;&lt;/span&gt;
+
+  &lt;header class=&quot;topbar&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span data-i18n=&quot;brand&quot;&gt;تجربة اللمبة&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;langs&quot; role=&quot;group&quot; aria-label=&quot;Language / اللغة&quot;&gt;
+      &lt;button type=&quot;button&quot; data-lang=&quot;ar&quot; class=&quot;on&quot;&gt;العربية&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-lang=&quot;en&quot;&gt;EN&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;stage&quot;&gt;
+    &lt;div class=&quot;lampzone&quot;&gt;
+      &lt;div class=&quot;halo&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;cone&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;lamp&quot; id=&quot;lamp&quot;&gt;
+        &lt;span class=&quot;wire&quot;&gt;&lt;/span&gt;
+        &lt;div class=&quot;shade&quot;&gt;&lt;span class=&quot;bulb&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;cord&quot; id=&quot;cord&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Pull cord&quot;&gt;
+          &lt;span class=&quot;cord-line&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;knob&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;hint&quot; id=&quot;hint&quot;&gt;اسحب الحبل عشان اللمبة تنوّر&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;main class=&quot;panel&quot; id=&quot;panel&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;form class=&quot;card&quot; id=&quot;form&quot; novalidate&gt;
+      &lt;h1 data-i18n=&quot;title&quot;&gt;تسجيل الدخول&lt;/h1&gt;
+      &lt;p class=&quot;sub&quot; data-i18n=&quot;sub&quot;&gt;نموذج تجريبي بالـ HTML و CSS و JavaScript&lt;/p&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;user&quot; data-i18n=&quot;user&quot;&gt;اسم المستخدم&lt;/label&gt;
+        &lt;input id=&quot;user&quot; name=&quot;user&quot; type=&quot;text&quot; autocomplete=&quot;username&quot; data-i18n-ph=&quot;userPh&quot; placeholder=&quot;اكتب اسم المستخدم&quot; /&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;pass&quot; data-i18n=&quot;pass&quot;&gt;كلمة المرور&lt;/label&gt;
+        &lt;input id=&quot;pass&quot; name=&quot;pass&quot; type=&quot;password&quot; autocomplete=&quot;current-password&quot; data-i18n-ph=&quot;passPh&quot; placeholder=&quot;اكتب كلمة المرور&quot; /&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;btnwrap&quot; id=&quot;btnwrap&quot;&gt;
+        &lt;button class=&quot;login&quot; id=&quot;loginBtn&quot; type=&quot;submit&quot; data-i18n=&quot;btn&quot;&gt;دخول&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;p class=&quot;taunt&quot; id=&quot;taunt&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;p class=&quot;note&quot; id=&quot;note&quot; data-i18n=&quot;note&quot;&gt;صفحة عرض بس: مفيش تسجيل دخول حقيقي ولا بيانات بتتبعت لأي مكان.&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  &quot;use strict&quot;;
+
+  var app    = document.getElementById(&quot;app&quot;);
+  var lamp   = document.getElementById(&quot;lamp&quot;);
+  var cord   = document.getElementById(&quot;cord&quot;);
+  var panel  = document.getElementById(&quot;panel&quot;);
+  var hint   = document.getElementById(&quot;hint&quot;);
+  var form   = document.getElementById(&quot;form&quot;);
+  var wrap   = document.getElementById(&quot;btnwrap&quot;);
+  var btn    = document.getElementById(&quot;loginBtn&quot;);
+  var tauntEl= document.getElementById(&quot;taunt&quot;);
+  var noteEl = document.getElementById(&quot;note&quot;);
+
+  var STR = {
+    ar: {
+      brand: &quot;تجربة اللمبة&quot;,
+      title: &quot;تسجيل الدخول&quot;,
+      sub: &quot;نموذج تجريبي بالـ HTML و CSS و JavaScript&quot;,
+      user: &quot;اسم المستخدم&quot;,
+      pass: &quot;كلمة المرور&quot;,
+      userPh: &quot;اكتب اسم المستخدم&quot;,
+      passPh: &quot;اكتب كلمة المرور&quot;,
+      btn: &quot;دخول&quot;,
+      hintOff: &quot;اسحب الحبل عشان اللمبة تنوّر&quot;,
+      hintOn: &quot;اسحب الحبل تاني عشان تنطفي&quot;,
+      note: &quot;صفحة عرض بس: مفيش تسجيل دخول حقيقي ولا بيانات بتتبعت لأي مكان.&quot;,
+      said: &quot;تم الضغط. الصفحة دي عرض، مفيش تسجيل دخول حقيقي.&quot;,
+      touchTaunt: &quot;على الموبايل الزرار مش بيهرب 😄&quot;,
+      taunts: [&quot;لأ، مش هنا 😅&quot;, &quot;بطيء!&quot;, &quot;جرّب تاني&quot;, &quot;قربت… بس لأ&quot;, &quot;مش هتوصل&quot;],
+      giveUp: &quot;خلاص تعبت… دوس بقى&quot;
+    },
+    en: {
+      brand: &quot;Lamp demo&quot;,
+      title: &quot;Sign in&quot;,
+      sub: &quot;A small demo built with HTML, CSS and JavaScript&quot;,
+      user: &quot;Username&quot;,
+      pass: &quot;Password&quot;,
+      userPh: &quot;Type your username&quot;,
+      passPh: &quot;Type your password&quot;,
+      btn: &quot;Log in&quot;,
+      hintOff: &quot;Pull the cord to switch the light on&quot;,
+      hintOn: &quot;Pull the cord again to switch it off&quot;,
+      note: &quot;Demo page only: no real login and nothing is sent anywhere.&quot;,
+      said: &quot;Pressed. This is a demo, there is no real login.&quot;,
+      touchTaunt: &quot;On a phone it can&#x27;t run away 😄&quot;,
+      taunts: [&quot;Nope, not here&quot;, &quot;Too slow&quot;, &quot;Try again&quot;, &quot;Almost… no&quot;, &quot;You won&#x27;t catch it&quot;],
+      giveUp: &quot;Fine, I give up. Click me.&quot;
+    }
+  };
+
+  var lang = &quot;ar&quot;;
+  var on = false;
+  var coarse = window.matchMedia(&quot;(pointer: coarse)&quot;).matches;
+  var MAX_DODGES = 5;
+  var dodges = 0, surrendered = false, tx = 0, ty = 0;
+
+  function t(key) { return STR[lang][key]; }
+
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === &quot;ar&quot; ? &quot;rtl&quot; : &quot;ltr&quot;;
+    document.querySelectorAll(&quot;[data-i18n]&quot;).forEach(function (el) {
+      var k = el.getAttribute(&quot;data-i18n&quot;);
+      if (STR[lang][k]) el.textContent = STR[lang][k];
+    });
+    document.querySelectorAll(&quot;[data-i18n-ph]&quot;).forEach(function (el) {
+      var k = el.getAttribute(&quot;data-i18n-ph&quot;);
+      if (STR[lang][k]) el.setAttribute(&quot;placeholder&quot;, STR[lang][k]);
+    });
+    document.querySelectorAll(&quot;.langs button&quot;).forEach(function (b) {
+      b.classList.toggle(&quot;on&quot;, b.getAttribute(&quot;data-lang&quot;) === lang);
+    });
+    hint.textContent = on ? t(&quot;hintOn&quot;) : t(&quot;hintOff&quot;);
+    cord.setAttribute(&quot;aria-label&quot;, lang === &quot;ar&quot; ? &quot;حبل اللمبة&quot; : &quot;Lamp pull cord&quot;);
+    if (noteEl.classList.contains(&quot;said&quot;)) noteEl.textContent = t(&quot;said&quot;);
+    if (surrendered) tauntEl.textContent = t(&quot;giveUp&quot;);
+  }
+
+  /* ---------- light ---------- */
+  function toggleLight() {
+    on = !on;
+    app.classList.toggle(&quot;on&quot;, on);
+    panel.setAttribute(&quot;aria-hidden&quot;, String(!on));
+    if (&quot;inert&quot; in panel) panel.inert = !on;
+    cord.setAttribute(&quot;aria-pressed&quot;, String(on));
+    hint.textContent = on ? t(&quot;hintOn&quot;) : t(&quot;hintOff&quot;);
+    lamp.classList.remove(&quot;swinging&quot;);
+    void lamp.offsetWidth;
+    lamp.classList.add(&quot;swinging&quot;);
+    if (on) {
+      resetDodge();
+      noteEl.classList.remove(&quot;said&quot;);
+      noteEl.textContent = t(&quot;note&quot;);
+    }
+  }
+
+  /* ---------- pull cord ---------- */
+  var drag = null;
+
+  cord.addEventListener(&quot;pointerdown&quot;, function (e) {
+    if (e.button !== undefined &amp;&amp; e.button !== 0) return;
+    drag = { id: e.pointerId, y0: e.clientY, dy: 0, moved: false };
+    try { cord.setPointerCapture(e.pointerId); } catch (err) {}
+    cord.classList.add(&quot;pulling&quot;);
+  });
+
+  cord.addEventListener(&quot;pointermove&quot;, function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dy = Math.max(0, Math.min(92, e.clientY - drag.y0));
+    drag.dy = dy;
+    if (dy &gt; 5) drag.moved = true;
+    cord.style.transform = &quot;translateX(-50%) translateY(&quot; + dy + &quot;px)&quot;;
+  });
+
+  function endDrag(e) {
+    if (!drag) return;
+    var dy = drag.dy, moved = drag.moved;
+    drag = null;
+    cord.classList.remove(&quot;pulling&quot;);
+    cord.style.transform = &quot;translateX(-50%)&quot;;
+    if (dy &gt;= 34 || !moved) toggleLight();
+  }
+  cord.addEventListener(&quot;pointerup&quot;, endDrag);
+  cord.addEventListener(&quot;pointercancel&quot;, endDrag);
+
+  cord.addEventListener(&quot;keydown&quot;, function (e) {
+    if (e.key === &quot;Enter&quot; || e.key === &quot; &quot; || e.key === &quot;Spacebar&quot;) {
+      e.preventDefault();
+      toggleLight();
+    }
+  });
+
+  /* ---------- runaway button ---------- */
+  function setTaunt(text) {
+    tauntEl.textContent = text;
+    tauntEl.classList.add(&quot;show&quot;);
+  }
+
+  function resetDodge() {
+    dodges = 0;
+    surrendered = false;
+    tx = 0; ty = 0;
+    btn.style.transform = &quot;&quot;;
+    tauntEl.classList.remove(&quot;show&quot;);
+    tauntEl.textContent = &quot;&quot;;
+  }
+
+  function surrender() {
+    surrendered = true;
+    tx = 0; ty = 0;
+    btn.style.transform = &quot;translate(0px,0px)&quot;;
+    setTaunt(t(&quot;giveUp&quot;));
+  }
+
+  function dodge(e) {
+    if (!on || surrendered || coarse) return;
+    if (e.pointerType &amp;&amp; e.pointerType !== &quot;mouse&quot;) return;
+    if (document.activeElement === btn) return;
+
+    var r = btn.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) &gt; 108) return;
+
+    var zone = wrap.getBoundingClientRect();
+    var baseLeft = r.left - tx, baseTop = r.top - ty;
+    var minLeft = zone.left, maxLeft = zone.right - r.width;
+    var minTop = zone.top, maxTop = zone.bottom - r.height;
+    var best = null;
+    for (var i = 0; i &lt; 28; i++) {
+      var nl = minLeft + Math.random() * Math.max(0, maxLeft - minLeft);
+      var nt = minTop + Math.random() * Math.max(0, maxTop - minTop);
+      var d = Math.hypot(e.clientX - (nl + r.width / 2), e.clientY - (nt + r.height / 2));
+      var moved = Math.hypot(nl - r.left, nt - r.top);
+      if (moved &lt; 24) continue;
+      if (!best || d &gt; best.d) best = { d: d, left: nl, top: nt };
+    }
+    if (!best) return;
+
+    tx = Math.round(best.left - baseLeft);
+    ty = Math.round(best.top - baseTop);
+    btn.style.transform = &quot;translate(&quot; + tx + &quot;px,&quot; + ty + &quot;px)&quot;;
+
+    dodges++;
+    if (dodges &gt;= MAX_DODGES) {
+      surrender();
+    } else {
+      var list = t(&quot;taunts&quot;);
+      setTaunt(list[(dodges - 1) % list.length]);
+    }
+  }
+
+  document.addEventListener(&quot;pointermove&quot;, dodge, { passive: true });
+
+  btn.addEventListener(&quot;pointerdown&quot;, function (e) {
+    if (e.pointerType === &quot;touch&quot; || coarse) setTaunt(t(&quot;touchTaunt&quot;));
+  });
+
+  form.addEventListener(&quot;submit&quot;, function (e) {
+    e.preventDefault();
+    noteEl.textContent = t(&quot;said&quot;);
+    noteEl.classList.add(&quot;said&quot;);
+    setTimeout(function () { try { parent.postMessage(&quot;lampgate-enter&quot;, &quot;*&quot;); } catch (err) {} }, 700);
+  });
+
+  /* ---------- language ---------- */
+  document.querySelectorAll(&quot;.langs button&quot;).forEach(function (b) {
+    b.addEventListener(&quot;click&quot;, function () { applyLang(b.getAttribute(&quot;data-lang&quot;)); });
+  });
+
+  applyLang(&quot;ar&quot;);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<script>
+(function(){
+  var gate=document.getElementById('lampGate'),frame=document.getElementById('lampGateFrame');
+  var prev=document.body.style.overflow;document.body.style.overflow='hidden';
+  window.addEventListener('message',function(e){
+    if(e.source!==frame.contentWindow||e.data!=='lampgate-enter')return;
+    gate.classList.add('lg-out');document.body.style.overflow=prev;
+    setTimeout(function(){gate.remove();},700);
+  });
+})();
+</script>
+
 
 <div id="loader">
   <div class="spinner"></div>
